@@ -1838,3 +1838,12 @@ input:not([type="checkbox"]):not([type="radio"]):focus-visible, textarea:focus-v
   .svc.reveal.in .svc-i, .niyya a.reveal.in .n-ico, .contact-cards a.reveal.in .ic, .ts-tile.reveal.in .ts-ico { animation: ico-pop .55s var(--bounce, cubic-bezier(.34,1.45,.64,1)) .25s both; }
   @keyframes ico-pop { from { transform: scale(.4) rotate(-10deg); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
 }
+
+/* ===== Calm pass (owner, Dec 9): the page breathes more and shouts less. The orbs fade back, reveals move less,
+   and only one ambient thing moves at a time in any band. ===== */
+.orb { opacity: .26; }
+.orb.o2 { opacity: .22; }
+@media (max-width: 760px) { .orb.o2 { display: none; } }
+.reveal { transform: translateY(12px); transition-duration: .5s, .5s; }
+.section-title { margin-bottom: 28px; }
+.eyebrow { font-size: 13px; opacity: .9; }

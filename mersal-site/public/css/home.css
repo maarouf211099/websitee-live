@@ -592,3 +592,19 @@
   .home .slogan-band::after { inset-inline-end: 14%; font-size: 16px; animation-duration: 14s; animation-delay: 5s; }
   @keyframes heart-up { 0% { transform: translateY(0) rotate(-8deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: .6; } 100% { transform: translateY(-420px) rotate(10deg); opacity: 0; } }
 }
+
+/* ===== Calm pass (owner, Dec 9) ===== */
+/* the gold ring runs only on the card in focus: the snapped card on phones, the hovered card on desktop; the rest
+   keep a quiet static ring */
+.home .camp::before { background: conic-gradient(var(--line) 0 100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .home .camp.in:not(.is-done)::before { animation: none; }
+  .home .camp.in.is-snapped:not(.is-done)::before, .home .camp.in:hover:not(.is-done)::before { animation: camp-ring 5s linear infinite; background: conic-gradient(from 0deg, transparent 0 52%, rgba(254,200,48,.35) 62%, var(--gold) 72%, #fff 76%, var(--gold) 80%, transparent 90%); }
+  /* the shine sweeps only on hover, never on its own */
+  .home .camp.in .camp-give::before, .home .qd-go::before { animation: none; }
+  @media (hover: hover) { .home .camp .camp-give:hover::before, .home .qd-go:hover::before { animation: shine .8s ease both; } }
+  /* no hearts drifting, no wave drifting, a gentler Ken Burns */
+  .home .slogan-band::before, .home .slogan-band::after { display: none; }
+  .hero-wave { animation: none; }
+  @keyframes kb { from { transform: scale(1); } to { transform: scale(1.035); } }
+}

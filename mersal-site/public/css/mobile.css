@@ -1402,3 +1402,11 @@ section { padding: 44px 0; }
 .site-footer .f-addr > a, .site-footer .cols > div:last-child li.f-addr > a { background: none; border: 0; color: rgba(255,255,255,.78); text-decoration: none; justify-content: center; text-align: center; font-size: 13px; }
 .site-footer .f-addr > a::before { content: "📍 "; }
 .site-footer .copyright { margin-top: 14px; }
+
+/* --- Calm pass (owner, Dec 9): on phones the progress thumb settles instead of pulsing forever, and the header's phone
+   icon stays still; the donate heart in the bar is the one thing that keeps beating --- */
+@media (prefers-reduced-motion: no-preference) {
+  .home .camp.filled .bar.seg em { animation: p3-tip .9s var(--spring) 1; }
+  .home .camp.filled .bar.seg em::after { animation: none; }
+  .site-header .hdr-tel svg { animation: none; }
+}
